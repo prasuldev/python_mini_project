@@ -1,0 +1,64 @@
+#simple calculator
+'''def add (a,b):
+    return(a+b)
+def add (a,b):
+    return(a-b)
+def add (a,b):
+    return(a*b)
+def add (a,b):
+    if b!=0:
+        return a/b
+    else:
+        return"cannot divide by zero"
+    print("simple calculator")
+    num1+float(input("enter frist number:"))
+    num2=float(input("enter second number:"))
+    print("choose operation:+,-,*,/")
+    operation = input("enter operation:")
+    if operation == "+":
+        print(num1,"+",num2,"=",add(num1,num2))
+    elif operation == "-":
+        print(num1,"-",num2,"=",subtract(num1,num2))
+    elif operation == "*":
+        print(num1,"*",num2,"=",multiply(num1,num2))
+    elif operation == "/":
+        print(num1,"/",num2,"=",divide(num1,num2))
+    else:        print("invalid operation")'''
+
+
+
+#guess the number gameimport random
+import random
+
+def guess_number():
+    number = random.randint(1, 100)
+    attempts = 0
+
+    print(" Im thinking of a number between 1 and 100.")
+    print("Type 'q' to quit.\n")
+
+    while True:
+        user_input = input("Guess a number between 1 and 100: ")
+
+        if user_input.lower() == 'q':
+            print(f"You quit! The number was {number}.")
+            break
+
+        if not user_input.isdigit():
+            print("Please enter a valid number.")
+            continue
+
+        guess = int(user_input)
+        attempts += 1
+
+        if guess < 1 or guess > 100:
+            print("Stay within 1 to 100!")
+        elif guess < number:
+            print("Too low ")
+        elif guess > number:
+            print("Too high ")
+        else:
+            print(f" Congratulations! You guessed it in {attempts} attempts.")
+            break
+
+guess_number()
